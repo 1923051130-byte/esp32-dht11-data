@@ -42,17 +42,23 @@
   </div>
 
   <script>
-    const RAW_URL = "https://raw.githubusercontent.com/1923051130-byte/esp32-dht11-data/main/data.json";
+    const API_URL = "https://api.github.com/repos/1923051130-byte/esp32-dht11-data/contents/data.json";
 
     async function loadData() {
+      const timeEl = document.getElementById("time");
+      timeEl.textContent = "Đang tải dữ liệu mới...";
       try {
-        const res = await fetch(RAW_URL + "?t=" + Date.now());
-        const data = await res.json();
+        const res = await fetch(API_URL + "?t=" + Date.now(), { cache: "no-store" });
+        const fileData = await res.json();
+        // Giải mã Base64 từ GitHub API
+        const jsonText = atob(fileData.content.replace(/\n/g, ""));
+        const data = JSON.parse(jsonText);
+
         document.getElementById("temp").textContent = data.temperature.toFixed(1) + " °C";
         document.getElementById("hum").textContent = data.humidity.toFixed(1) + " %";
-        document.getElementById("time").textContent = "Cập nhật: " + data.timestamp;
+        timeEl.textContent = "Cập nhật: " + data.timestamp;
       } catch (e) {
-        document.getElementById("time").textContent = "Lỗi tải dữ liệu từ GitHub!";
+        timeEl.textContent = "Lỗi tải dữ liệu từ GitHub!";
       }
     }
 
