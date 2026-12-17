@@ -50,7 +50,6 @@
       try {
         const res = await fetch(API_URL + "?t=" + Date.now(), { cache: "no-store" });
         const fileData = await res.json();
-        // Giải mã Base64 từ GitHub API
         const jsonText = atob(fileData.content.replace(/\n/g, ""));
         const data = JSON.parse(jsonText);
 
@@ -63,7 +62,7 @@
     }
 
     loadData();
-    setInterval(loadData, 15000); // Tự làm mới mỗi 15 giây
+    setInterval(loadData, 10000); // Tự làm mới mỗi 10 giây (đồng bộ với ESP32)
   </script>
 </body>
 </html>
